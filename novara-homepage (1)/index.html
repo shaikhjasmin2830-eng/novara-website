@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVARA — Everyday, Elevated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    COMPLIMENTARY SHIPPING ON ORDERS ABOVE &#8377;2,999
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">NOVARA<sup class="reg">&reg;</sup></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#shop">SHOP</a>
+        <a href="#about">ABOUT US</a>
+        <a href="#journal">JOURNAL</a>
+        <a href="#contact">CONTACT US</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="count" id="wishCount">0</span>
+        </button>
+
+        <button class="icon-btn bag-btn" aria-label="Shopping Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-text">BAG (<span id="bagCount">0</span>)</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-inner">
+        <input type="text" placeholder="Search objects, ceramics, linen, lighting..." />
+        <button id="closeSearch">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">A SLOWER KIND OF STYLE</p>
+        <h1>
+          Less, but with<br />
+          <em>more intention.</em>
+        </h1>
+        <p class="hero-subtitle">
+          We believe the things we live with should feel as good as they look.
+        </p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn-primary">Explore Collection</a>
+          <a href="#about" class="btn-link">Our Philosophy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section id="shop" class="section">
+      <div class="section-header">
+        <p class="eyebrow">CURATED ESSENTIALS</p>
+        <h2>Everyday objects, thoughtfully made.</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img placeholder-1"></div>
+          <div class="card-body">
+            <h3>Ceramic Tableware</h3>
+            <p>Hand-thrown stoneware in muted earth tones.</p>
+            <button class="add-btn" onclick="addToBag()">Add to Bag — &#8377;1,899</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img placeholder-2"></div>
+          <div class="card-body">
+            <h3>Woven Linen Throws</h3>
+            <p>Breathable natural flax crafted for slow mornings.</p>
+            <button class="add-btn" onclick="addToBag()">Add to Bag — &#8377;3,499</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img placeholder-3"></div>
+          <div class="card-body">
+            <h3>Ambient Lighting</h3>
+            <p>Warm minimalist lamps for calm evening spaces.</p>
+            <button class="add-btn" onclick="addToBag()">Add to Bag — &#8377;4,999</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+      <div class="about-inner">
+        <p class="eyebrow">ABOUT NOVARA</p>
+        <h2>Designed for quiet living.</h2>
+        <p>
+          Every piece in our collection is chosen with restraint—focusing on tactile materials,
+          honest craftsmanship, and timeless silhouettes that outlast passing trends.
+        </p>
+      </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section id="journal" class="section">
+      <div class="section-header">
+        <p class="eyebrow">THE JOURNAL</p>
+        <h2>Notes on space &amp; stillness.</h2>
+      </div>
+      <div class="grid-2">
+        <article class="journal-card">
+          <span class="tag">INTERIORS</span>
+          <h3>How natural light transforms a minimalist room</h3>
+          <p>Simple shifts in texture and placement that bring warmth throughout the day.</p>
+        </article>
+        <article class="journal-card">
+          <span class="tag">CRAFT</span>
+          <h3>The beauty of imperfect stoneware</h3>
+          <p>Why subtle variations in glaze make everyday rituals feel personal.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">NOVARA<sup class="reg">&reg;</sup></div>
+        <p class="footer-desc">Everyday, Elevated. Minimal objects for intentional homes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#shop">Shop</a>
+        <a href="#about">About Us</a>
+        <a href="#journal">Journal</a>
+        <a href="mailto:hello@novara.example">hello@novara.example</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NOVARA. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
